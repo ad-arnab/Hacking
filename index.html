@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your PC is Hacked 😈</title>
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: black;
+        width: 100%;
+        height: 100%;
+        cursor: none;
+    }
+
+    .spider {
+        position: absolute;
+        width: 150px;
+        pointer-events: none;
+    }
+</style>
+</head>
+<body>
+
+<script>
+    function addSpider() {
+        let img = document.createElement("img");
+        img.src = "spider.png";
+        img.className = "spider";
+
+        let x = Math.random() * window.innerWidth;
+        let y = Math.random() * window.innerHeight;
+
+        img.style.left = x + "px";
+        img.style.top = y + "px";
+
+        document.body.appendChild(img);
+
+        setTimeout(addSpider, 500);
+    }
+
+    // Force fullscreen
+    document.documentElement.requestFullscreen?.();
+
+    addSpider();
+
+    // Disable right click & keys
+    document.addEventListener("contextmenu", e => e.preventDefault());
+    document.onkeydown = () => false;
+</script>
+
+</body>
+</html>
